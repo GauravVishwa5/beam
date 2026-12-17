@@ -2,13 +2,18 @@ const http = require('node:http')
 const fs = require('node:fs')
 const crypto = require('node:crypto')
 const {WebSocketServer} = require('ws')
-const assets = {'/':['index.html','text/html'], '/app.js':['client.js','text/javascript']}
+const path = require('node:path')
+// Literal paths let serverless file tracing include both browser assets.
+const assets = {
+  '/':[fs.readFileSync(path.join(__dirname,'index.html')),'text/html'],
+  '/app.js':[fs.readFileSync(path.join(__dirname,'client.js')),'text/javascript']
+}
 const server = http.createServer((req,res)=>{
   const asset = Object.hasOwn(assets,req.url) && assets[req.url]
   if(!asset) return res.writeHead(404).end()
   res.writeHead(200,{'Content-Type':asset[1]+'; charset=utf-8','Cache-Control':'no-store',
     'Content-Security-Policy':"default-src 'self'; style-src 'unsafe-inline'; img-src blob:; media-src blob:; frame-ancestors 'none'; base-uri 'none'"})
-  res.end(fs.readFileSync(__dirname+'/'+asset[0]))
+  res.end(asset[0])
 })
 const rooms = new Map()
 const hub = new WebSocketServer({server,maxPayload:32768})
