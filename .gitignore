@@ -1,2 +1,5 @@
 node_modules/
 .env
+
+# Compatibility copy for already-running local servers only
+/app.js

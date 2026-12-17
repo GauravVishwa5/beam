@@ -2,7 +2,7 @@ const http = require('node:http')
 const fs = require('node:fs')
 const crypto = require('node:crypto')
 const {WebSocketServer} = require('ws')
-const assets = {'/':['index.html','text/html'], '/app.js':['app.js','text/javascript']}
+const assets = {'/':['index.html','text/html'], '/app.js':['client.js','text/javascript']}
 const server = http.createServer((req,res)=>{
   const asset = Object.hasOwn(assets,req.url) && assets[req.url]
   if(!asset) return res.writeHead(404).end()
