@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beam · Live file sharing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182438;background:#f5f7fc;font:16px/1.5 system-ui}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 6%}
+strong{font-size:26px;letter-spacing:-1px}strong i{display:inline-block;width:29px;height:22px;background:repeating-linear-gradient(90deg,#5148ed 0 7px,transparent 7px 11px);transform:skew(-24deg);margin-right:10px}
+small,footer,p{color:#56637b}small{font-weight:600}small:before{content:"";display:inline-block;background:#17ad83;border-radius:100%;width:8px;height:8px;margin-right:8px}
+main{text-align:center;margin:6vh auto;width:min(92%,660px)}
+h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.055em;line-height:1.1;margin:0}p{margin:16px auto 28px}
+section{background:white;padding:20px;border-radius:26px;box-shadow:0 16px 50px #2434690e;border:1px solid #dee4f1}
+article{border:2px dashed #c3c7fa;border-radius:16px;background:#f8f8ff;padding:40px 14px;overflow-wrap:anywhere}
+article.over{background:#e6e6ff}h2{margin:12px 0 6px;letter-spacing:-.03em}
+button,a{display:inline-block;border:none;border-radius:12px;background:#5148ed;color:white;padding:14px 26px;font:600 16px system-ui;cursor:pointer;text-decoration:none;margin:8px}
+button:hover,a:hover{background:#3830c5}input,progress,img,video,audio{width:95%;max-height:45vh;margin:10px auto}input{padding:12px;border:1px solid #ccd2ee;border-radius:8px}
+footer{font-size:14px;justify-content:center;gap:18px;flex-wrap:wrap}
+#reset{color:#5148ed;background:none;font-size:14px}
+</style>
+<header><strong><i></i>Beam</strong><small>Peer to peer</small></header>
+<main><h1>Share files live.</h1><p>Choose a file, send a private link and keep this tab open.</p>
+<section><article>
+<svg width="112" height="92" viewBox="0 0 112 92" fill="none" aria-hidden="true">
+<rect x="13" y="16" width="55" height="65" rx="9" transform="rotate(-13 13 16)" fill="#bebaff"/>
+<rect x="45" y="2" width="55" height="68" rx="9" transform="rotate(11 45 2)" fill="#5148ed"/>
+<path d="M61 51l5-26m-13 8 13-9 9 13" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2>Drop a file here</h2><p id="status" role="status">Any file type · One file per link</p>
+<div id="actions"><button id="pick">Choose file</button></div>
+</article><button hidden id="reset">End session</button></section>
+<footer>No cloud storage <span>•</span> Encrypted in transit</footer></main>
+<input hidden type="file" id="file"><script src="/app.js"></script></html>
