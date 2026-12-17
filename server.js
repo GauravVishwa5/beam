@@ -9,7 +9,7 @@ const server = http.createServer((req,res)=>{
   const path = req.url.split('?')[0]
   const name = path==='/'?'index.html':path.slice(1)
   if(!['HEAD','GET'].includes(req.method) || !path.startsWith('/') || !assets.has(name))return res.writeHead(404).end()
-  fs.readFile(__dirname+'/'+name,(error,bytes)=>{
+  fs.readFile(__dirname+'/'+(name==='app.js'?'client.js':name),(error,bytes)=>{
     if(error)return res.writeHead(404).end()
     res.writeHead(200,{'Content-Type':types[name.split('.').pop()],'Cache-Control':'no-store',
       'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',

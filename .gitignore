@@ -2,3 +2,6 @@ node_modules/
 .env
 
 vendor.js
+
+# Compatibility copy for already-running local servers only
+/app.js
