@@ -1,9 +1,38 @@
-# Beam
+# Beam 2.0
 
-Run npm ci and npm start with Node 24. Open http://localhost:8787 and test a link in another tab. Keep both devices awake. Anyone with the link can claim the single receiver slot. Restart interrupted transfers with a fresh link.
+Anything. Anywhere. Directly.
 
-For internet access, put a public HTTPS reverse proxy in front of 127.0.0.1:8787, preserving Host and WebSocket upgrade headers with a timeout above 60 seconds. Open the public URL before choosing the file. Use one server process because pairing state lives in memory.
+A local release candidate for browser-to-browser sharing. See [reports 01–10](REPORTS.md), the [feature tracker](TRACKER.md), [benchmark](benchmark.md) and [privacy notice](privacy.html).
 
-Set TURN_URLS to comma-separated TURN endpoints (include TURN over TLS on port 443 for restrictive networks) and TURN_SECRET to the matching coturn shared secret before starting Node. The default uses Google STUN only. TURN relays encrypted traffic and consumes bandwidth. Before public exposure add proxy rate limits and TURN quotas. No network path is guaranteed.
+## Start locally
 
-The server handles connection setup. File data travels over WebRTC. Browser receive mode holds up to 64 MiB in memory with previews for common images, audio and video. Larger files require a receiving browser with showSaveFilePicker on a secure origin. Saving needs free local disk space.
+Use Node 24. From this folder in PowerShell run the following commands.
+
+```powershell
+npm ci
+$env:PORT = '8790'
+npm start
+```
+
+Open http://localhost:8790 in two browsers. Select files or enter a note, create an invitation and enter its six digits under Receive. Approve the device you expect, compare the displayed code separately, then accept. A localhost link on a phone points at the phone itself. Cross-device sharing requires a reachable HTTPS origin.
+
+Keep both devices awake. The sender may revoke the invitation without disconnecting approved guests. End session disconnects everyone on the host. Direct sharing sessions support up to eight separately approved guests, each using separate bandwidth. Rooms are host-centered. Only the host can see individual guest names and send to each guest. Drop lets the guest select files first.
+
+Choose up to 100 files per batch. On compatible browsers use Save directly to disk or Save to folder for larger transfers. Otherwise receive up to 64 MiB total in memory and dismiss saved previews to free space. ZIP export is limited to 16 MiB and applies to retained files from one peer. Empty directories are omitted. File names must be portable between platforms.
+
+## Verify
+
+After building, install Python Playwright with its Chromium browser in a test environment. Run each command separately from the project folder.
+
+```powershell
+python smoke.py
+python smoke.py firefox
+python sessions.py
+python accessibility.py
+python benchmark.py
+python benchmark.py --1gb
+```
+
+Firefox requires its own Playwright browser installation. Tests use loopback ports 8794 and 8796–8798. Benchmark runs write temporary test data to browser storage. See report 09 before changing the origin or running a relay.
+
+The Git tag **baseline-v1** identifies the original source. To inspect the previous version without changing this checkout use `git worktree add ../beam-baseline baseline-v1`. The original v1 uses a different protocol and must run separately.

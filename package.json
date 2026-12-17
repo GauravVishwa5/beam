@@ -1,16 +1,26 @@
 {
   "name": "beam",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "esbuild vendor-entry.js --bundle --minify --global-name=BeamLib --outfile=vendor.js",
+    "prestart": "npm run build"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@noble/hashes": "^2.5.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
     "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
   }
 }

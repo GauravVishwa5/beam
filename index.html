@@ -1,30 +1,89 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beam · Live file sharing</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#182438;background:#f5f7fc;font:16px/1.5 system-ui}
-header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 6%}
-strong{font-size:26px;letter-spacing:-1px}strong i{display:inline-block;width:29px;height:22px;background:repeating-linear-gradient(90deg,#5148ed 0 7px,transparent 7px 11px);transform:skew(-24deg);margin-right:10px}
-small,footer,p{color:#56637b}small{font-weight:600}small:before{content:"";display:inline-block;background:#17ad83;border-radius:100%;width:8px;height:8px;margin-right:8px}
-main{text-align:center;margin:6vh auto;width:min(92%,660px)}
-h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.055em;line-height:1.1;margin:0}p{margin:16px auto 28px}
-section{background:white;padding:20px;border-radius:26px;box-shadow:0 16px 50px #2434690e;border:1px solid #dee4f1}
-article{border:2px dashed #c3c7fa;border-radius:16px;background:#f8f8ff;padding:40px 14px;overflow-wrap:anywhere}
-article.over{background:#e6e6ff}h2{margin:12px 0 6px;letter-spacing:-.03em}
-button,a{display:inline-block;border:none;border-radius:12px;background:#5148ed;color:white;padding:14px 26px;font:600 16px system-ui;cursor:pointer;text-decoration:none;margin:8px}
-button:hover,a:hover{background:#3830c5}input,progress,img,video,audio{width:95%;max-height:45vh;margin:10px auto}input{padding:12px;border:1px solid #ccd2ee;border-radius:8px}
-footer{font-size:14px;justify-content:center;gap:18px;flex-wrap:wrap}
-#reset{color:#5148ed;background:none;font-size:14px}
-</style>
-<header><strong><i></i>Beam</strong><small>Peer to peer</small></header>
-<main><h1>Share files live.</h1><p>Choose a file, send a private link and keep this tab open.</p>
-<section><article>
-<svg width="112" height="92" viewBox="0 0 112 92" fill="none" aria-hidden="true">
-<rect x="13" y="16" width="55" height="65" rx="9" transform="rotate(-13 13 16)" fill="#bebaff"/>
-<rect x="45" y="2" width="55" height="68" rx="9" transform="rotate(11 45 2)" fill="#5148ed"/>
-<path d="M61 51l5-26m-13 8 13-9 9 13" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h2>Drop a file here</h2><p id="status" role="status">Any file type · One file per link</p>
-<div id="actions"><button id="pick">Choose file</button></div>
-</article><button hidden id="reset">End session</button></section>
-<footer>No cloud storage <span>•</span> Encrypted in transit</footer></main>
-<input hidden type="file" id="file"><script src="/app.js"></script></html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6956f5">
+<title>Beam · Private sharing</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon192.png">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/vendor.js"></script>
+<script type="module" src="/app.js"></script>
+</head><body>
+<header class="top">
+<strong><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M0 23 10 1h7L7 23zm10 0L20 1h7L17 23zm10 0L30 1h6L27 23z"/></svg>Beam</strong>
+<span id="status" role="status"></span>
+<nav aria-label="Utilities"><button data-action="history" title="History" aria-label="History"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8.5 8.5 0 1 1 1 5M4 5v6h6m2-4v5l3 2"/></svg></button>
+<button data-action="theme" title="Theme" aria-label="Theme"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 3v18c12 0 12-18 0-18"/></svg></button>
+<button data-action="settings" title="Settings" aria-label="Settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg></button>
+<button data-action="help" title="Help" aria-label="Help"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 10c0-4 6-4 6-.5 0 2-3 2-3 4.5m0 3h.01"/></svg></button></nav>
+</header>
+<main id="home">
+<section class="hero">
+<div>
+<h1>Anything.<br>Anywhere. <em>Directly.</em></h1>
+<p>Share files, folders, photos, text and links directly between devices without permanent cloud storage.</p>
+<div class="cta"><button data-action="send" title="Send" aria-label="Send" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 17V3m-6 6 6-6 6 6M4 16v5h16v-5"/></svg>Send</button>
+<button data-action="receive" title="Receive" aria-label="Receive"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v14m-6-6 6 6 6-6M4 16v5h16v-5"/></svg>Receive</button></div>
+</div>
+<svg class="scene" viewBox="0 0 500 340" aria-hidden="true">
+<defs>
+<pattern id="keys" width="16" height="13" patternUnits="userSpaceOnUse"><rect width="13" height="10" rx="2" fill="#514997"/></pattern>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="currentColor" opacity=".17"/></pattern>
+</defs>
+<ellipse cx="254" cy="166" rx="245" ry="154" fill="url(#dots)"/>
+<path d="M31 209l204 116 85-50-199-117zM337 258l74 40 80-45-75-43z" fill="#6255ad" opacity=".16"/>
+<g transform="matrix(1 .54 0 1 32 27)">
+<rect x="6" y="-4" width="184" height="148" rx="10" fill="#8179c9"/>
+<rect width="184" height="148" rx="10" fill="#292750"/>
+<rect x="8" y="9" width="168" height="126" rx="4" fill="#dcd9ff"/>
+<circle cx="92" cy="5" r="1.5" fill="#aca8e9"/>
+<g transform="translate(46 34)">
+<path d="M0 8Q0 0 8 0h26l10 9h44q7 0 7 7v55H0z" fill="#5746ec"/>
+<rect x="7" y="14" width="82" height="39" rx="4" fill="white"/>
+<path d="M0 30q0-7 7-7h85q7 0 6 7l-4 39q0 6-6 6H7q-7 0-7-7z" fill="#8c78ff"/>
+<path d="M33 58l9-19h6l-9 19zm9 0 9-19h6l-9 19zm9 0 9-19h6l-9 19z" fill="white"/>
+</g></g>
+<path d="M5 191l185 100 58-30v8l-52 30q-6 3-13 0L8 204q-3-2-3-8z" fill="#857ccb"/>
+<g transform="matrix(1 .54 1 -.56 5 191)">
+<rect width="184" height="58" rx="5" fill="#c5befc"/>
+<rect x="12" y="20" width="158" height="36" fill="url(#keys)"/>
+<rect x="61" y="3" width="62" height="14" rx="3" fill="#a8a1ea"/>
+</g>
+<g transform="matrix(1 -.56 0 1 363 127)">
+<rect x="7" y="4" width="98" height="158" rx="15" fill="#8881cf"/>
+<rect width="98" height="158" rx="15" fill="#26254b"/>
+<rect x="6" y="6" width="86" height="146" rx="11" fill="#6956f5"/>
+<rect x="32" y="10" width="34" height="6" rx="3" fill="#26254b"/>
+<rect x="30" y="143" width="38" height="3" rx="1.5" fill="#fff"/>
+<circle cx="49" cy="78" r="26" fill="#6ee7b7"/>
+<path d="M37 78l8 9 15-18" stroke="#282256" fill="none" stroke-width="5" stroke-linecap="round"/>
+</g>
+<path class="beam" d="M141 137Q258 -15 386 151" fill="none" stroke="#8e7dfa" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 12"/>
+<g transform="translate(229 34) rotate(-10 36 35)">
+<rect width="77" height="66" rx="9" fill="#8582cb"/>
+<rect width="74" height="63" rx="8" fill="white"/>
+<rect width="62" height="51" x="6" y="6" rx="5" fill="#99e5fe"/>
+<circle cx="48" cy="20" r="8" fill="#fff2ad"/>
+<path d="M6 45l21-23 29 35H11q-5 0-5-5" fill="#2ab090"/>
+<path d="M27 57l24-24 17 14v5q0 5-6 5" fill="#197d82"/>
+</g>
+</svg>
+</section>
+<section class="shortcuts">
+<h2>Quick share</h2>
+<div><button data-action="files" title="Files" aria-label="Files"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5m-10 4h6m-6 4h4"/></svg>Files</button>
+<button data-action="folders" title="Folders" aria-label="Folders"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h7l3 3h10v11H2zM2 10h20"/></svg>Folders</button>
+<button data-action="photos" title="Photos" aria-label="Photos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 18l5-5 4 4 5-6 4 4M7 9a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0"/></svg>Photos</button>
+<button data-action="text" title="Text" aria-label="Text"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8V5h16v3m-8-3v14m-4 0h8"/></svg>Text</button>
+<button data-action="links" title="Links" aria-label="Links"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 15l6-6m-6 1-4 4a4 4 0 0 0 6 6l4-4m0-2 4-4a4 4 0 0 0-6-6l-4 4"/></svg>Links</button>
+<button data-action="clipboard" title="Clipboard" aria-label="Clipboard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8zM9 12h6m-6 4h4"/></svg>Clipboard</button>
+<button data-action="drop" title="Request files" aria-label="Request files"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10l3-6h12l3 6v10H3zM3 12h5l2 3h4l2-3h5"/></svg>Request files</button>
+<button data-action="room" title="Private room" aria-label="Private room"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20c0-8 13-8 13 0M6 8a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M16 5q6 3 0 6m1 3q4 1 4 6"/></svg>Private room</button></div>
+</section>
+<footer>Drop files anywhere to start <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></footer>
+</main>
+<main hidden id="workspace"></main>
+<dialog id="modal"></dialog>
+</body></html>
