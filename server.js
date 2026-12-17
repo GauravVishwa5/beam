@@ -3,22 +3,41 @@ const fs = require('node:fs')
 const crypto = require('node:crypto')
 const {WebSocketServer} = require('ws')
 const env = process.env
-const assets = new Set('index.html identity.js app.js network.js transfer.js style.css sw.js manifest.webmanifest icon.svg icon192.png icon512.png vendor.js privacy.html'.split(' '))
+const path = require('node:path')
+const assets = new Map([
+  ['index.html', fs.readFileSync(path.join(__dirname, 'index.html'))],
+  ['identity.js', fs.readFileSync(path.join(__dirname, 'identity.js'))],
+  ['app.js', fs.readFileSync(path.join(__dirname, 'client.js'))],
+  ['network.js', fs.readFileSync(path.join(__dirname, 'network.js'))],
+  ['transfer.js', fs.readFileSync(path.join(__dirname, 'transfer.js'))],
+  ['style.css', fs.readFileSync(path.join(__dirname, 'style.css'))],
+  ['sw.js', fs.readFileSync(path.join(__dirname, 'sw.js'))],
+  ['manifest.webmanifest', fs.readFileSync(path.join(__dirname, 'manifest.webmanifest'))],
+  ['icon.svg', fs.readFileSync(path.join(__dirname, 'icon.svg'))],
+  ['icon192.png', fs.readFileSync(path.join(__dirname, 'icon192.png'))],
+  ['icon512.png', fs.readFileSync(path.join(__dirname, 'icon512.png'))],
+  ['vendor.js', fs.readFileSync(path.join(__dirname, 'vendor.js'))],
+  ['privacy.html', fs.readFileSync(path.join(__dirname, 'privacy.html'))]
+])
 const types = {html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',webmanifest:'application/manifest+json'}
 const server = http.createServer((req,res)=>{
   const path = req.url.split('?')[0]
   const name = path==='/'?'index.html':path.slice(1)
   if(!['HEAD','GET'].includes(req.method) || !path.startsWith('/') || !assets.has(name))return res.writeHead(404).end()
-  fs.readFile(__dirname+'/'+(name==='app.js'?'client.js':name),(error,bytes)=>{
-    if(error)return res.writeHead(404).end()
+  const bytes = assets.get(name)
     res.writeHead(200,{'Content-Type':types[name.split('.').pop()],'Cache-Control':'no-store',
       'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
       'Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; worker-src 'self' blob:; frame-src blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"})
-    res.end(bytes)
-  })
+  res.end(bytes)
 })
 
 const origins = env.BEAM_ORIGIN?.split(',') || ['http://localhost','http://127.0.0.1','http://[::1]'].map(url=>url+':'+(env.PORT||8790))
+if(env.VERCEL && !env.BEAM_ORIGIN){
+  origins.push('https://beam-umber-nine.vercel.app')
+  for(const host of [env.VERCEL_URL,env.VERCEL_PROJECT_PRODUCTION_URL]){
+    if(host)origins.push('https://'+host)
+  }
+}
 const rooms = new Map(), pins = new Map(), budgets = new Map()
 const used = new Uint8Array(1000000)
 function issuePin(){
