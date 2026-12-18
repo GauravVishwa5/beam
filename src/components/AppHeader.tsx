@@ -9,11 +9,6 @@ import {
   LayoutGrid,
   SunMoon,
   SlidersHorizontal,
-  FolderOpen,
-  Image,
-  FileText,
-  Link2,
-  Clipboard,
   Inbox,
   History,
   HelpCircle
@@ -26,9 +21,6 @@ interface AppHeaderProps {
   themePref: ThemePref
   onCycleTheme: () => void
   onOpenDialog: (d: ActiveDialog) => void
-  onPickFolder: () => void
-  onPickPhotos: () => void
-  onOpenClipboard: () => void
   onStartDrop: () => void
 }
 
@@ -41,9 +33,6 @@ export function AppHeader({
   themePref,
   onCycleTheme,
   onOpenDialog,
-  onPickFolder,
-  onPickPhotos,
-  onOpenClipboard,
   onStartDrop
 }: AppHeaderProps) {
   return (
@@ -81,11 +70,6 @@ export function AppHeader({
                 />
               )}
               items={[
-                { label: 'Select Folder', icon: <Icon icon={FolderOpen} size="sm" />, onClick: onPickFolder },
-                { label: 'Photos & Videos', icon: <Icon icon={Image} size="sm" />, onClick: onPickPhotos },
-                { label: 'Share Text', icon: <Icon icon={FileText} size="sm" />, onClick: () => onOpenDialog({ type: 'editor', kind: 'text' }) },
-                { label: 'Share Link', icon: <Icon icon={Link2} size="sm" />, onClick: () => onOpenDialog({ type: 'editor', kind: 'links' }) },
-                { label: 'Clipboard', icon: <Icon icon={Clipboard} size="sm" />, onClick: onOpenClipboard },
                 { label: 'Request Files', icon: <Icon icon={Inbox} size="sm" />, onClick: onStartDrop },
                 { label: 'History', icon: <Icon icon={History} size="sm" />, onClick: () => onOpenDialog({ type: 'history' }) },
                 { label: 'Help', icon: <Icon icon={HelpCircle} size="sm" />, onClick: () => onOpenDialog({ type: 'help' }) }

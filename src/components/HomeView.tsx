@@ -7,12 +7,24 @@ import { FileInput } from '@astryxdesign/core/FileInput'
 import { Banner } from '@astryxdesign/core/Banner'
 import { Link } from '@astryxdesign/core/Link'
 import { Icon } from '@astryxdesign/core/Icon'
-import { Upload, FolderOpen, Download } from 'lucide-react'
+import {
+  Upload,
+  FolderOpen,
+  Image,
+  FileText,
+  Link2,
+  Clipboard,
+  Download
+} from 'lucide-react'
 
 interface HomeViewProps {
   unsupported: boolean
   onSelectFilesClick: () => void
   onSelectFolderClick: () => void
+  onSelectPhotosClick: () => void
+  onShareTextClick: () => void
+  onShareLinkClick: () => void
+  onClipboardClick: () => void
   onReceiveClick: () => void
   onFilesAdded: (files: File[]) => void
 }
@@ -21,6 +33,10 @@ export function HomeView({
   unsupported,
   onSelectFilesClick,
   onSelectFolderClick,
+  onSelectPhotosClick,
+  onShareTextClick,
+  onShareLinkClick,
+  onClipboardClick,
   onReceiveClick,
   onFilesAdded
 }: HomeViewProps) {
@@ -81,6 +97,42 @@ export function HomeView({
               isDisabled={unsupported}
               data-action="folders"
               onClick={onSelectFolderClick}
+            />
+            <Button
+              label="Photos & Videos"
+              variant="secondary"
+              size="lg"
+              icon={<Icon icon={Image} />}
+              isDisabled={unsupported}
+              data-action="photos"
+              onClick={onSelectPhotosClick}
+            />
+            <Button
+              label="Share Text"
+              variant="secondary"
+              size="lg"
+              icon={<Icon icon={FileText} />}
+              isDisabled={unsupported}
+              data-action="share-text"
+              onClick={onShareTextClick}
+            />
+            <Button
+              label="Share Link"
+              variant="secondary"
+              size="lg"
+              icon={<Icon icon={Link2} />}
+              isDisabled={unsupported}
+              data-action="share-link"
+              onClick={onShareLinkClick}
+            />
+            <Button
+              label="Clipboard"
+              variant="secondary"
+              size="lg"
+              icon={<Icon icon={Clipboard} />}
+              isDisabled={unsupported}
+              data-action="clipboard"
+              onClick={onClipboardClick}
             />
             <Button
               label="Receive"

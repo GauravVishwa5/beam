@@ -71,9 +71,6 @@ function BeamShell({ onThemeChange }: { onThemeChange: (mode: ThemePref) => void
         themePref={beam.prefs.theme}
         onCycleTheme={cycleTheme}
         onOpenDialog={beam.setActiveDialog}
-        onPickFolder={() => openPicker('folders')}
-        onPickPhotos={() => openPicker('photos')}
-        onOpenClipboard={openClipboard}
         onStartDrop={beam.startDropHost}
       />
 
@@ -82,6 +79,10 @@ function BeamShell({ onThemeChange }: { onThemeChange: (mode: ThemePref) => void
           unsupported={beam.unsupported}
           onSelectFilesClick={() => openPicker('files')}
           onSelectFolderClick={() => openPicker('folders')}
+          onSelectPhotosClick={() => openPicker('photos')}
+          onShareTextClick={() => beam.setActiveDialog({ type: 'editor', kind: 'text' })}
+          onShareLinkClick={() => beam.setActiveDialog({ type: 'editor', kind: 'links' })}
+          onClipboardClick={openClipboard}
           onReceiveClick={() => beam.setActiveDialog({ type: 'receive' })}
           onFilesAdded={beam.addSenderFiles}
         />
@@ -104,6 +105,11 @@ function BeamShell({ onThemeChange }: { onThemeChange: (mode: ThemePref) => void
           fatalError={beam.fatalError}
           onCopyLink={url => beam.copyText(url, 'Link copied')}
           onAddMoreFiles={() => openPicker('files')}
+          onAddFolder={() => openPicker('folders')}
+          onAddPhotos={() => openPicker('photos')}
+          onShareText={() => beam.setActiveDialog({ type: 'editor', kind: 'text' })}
+          onShareLink={() => beam.setActiveDialog({ type: 'editor', kind: 'links' })}
+          onOpenClipboard={openClipboard}
           onRemoveFile={beam.removeSenderFile}
           onReselectFiles={() => openPicker('files', 'reselect')}
           onOpenAdvanced={() => beam.setActiveDialog({ type: 'advanced' })}

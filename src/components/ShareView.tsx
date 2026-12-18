@@ -9,8 +9,24 @@ import { TextInput } from '@astryxdesign/core/TextInput'
 import { Banner } from '@astryxdesign/core/Banner'
 import { Divider } from '@astryxdesign/core/Divider'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
+import { DropdownMenu } from '@astryxdesign/core/DropdownMenu'
 import { Icon } from '@astryxdesign/core/Icon'
-import { Copy, Share2, QrCode, Plus, SlidersHorizontal, X, Trash2, Upload } from 'lucide-react'
+import {
+  Copy,
+  Share2,
+  QrCode,
+  Plus,
+  ChevronDown,
+  FolderOpen,
+  Image,
+  FileText,
+  Link2,
+  Clipboard,
+  SlidersHorizontal,
+  X,
+  Trash2,
+  Upload
+} from 'lucide-react'
 import type { ApprovalRequest, FileMeta, HostSettings, InviteInfo, PeerInfo } from '../types'
 import { formatBytes, type TaggedFile } from '../useBeamSession'
 import { TransferCard } from './TransferCard'
@@ -31,6 +47,11 @@ interface ShareViewProps {
   fatalError: string | null
   onCopyLink: (url: string) => void
   onAddMoreFiles: () => void
+  onAddFolder: () => void
+  onAddPhotos: () => void
+  onShareText: () => void
+  onShareLink: () => void
+  onOpenClipboard: () => void
   onRemoveFile: (idx: number) => void
   onReselectFiles: () => void
   onOpenAdvanced: () => void
@@ -57,6 +78,11 @@ export function ShareView({
   fatalError,
   onCopyLink,
   onAddMoreFiles,
+  onAddFolder,
+  onAddPhotos,
+  onShareText,
+  onShareLink,
+  onOpenClipboard,
   onRemoveFile,
   onReselectFiles,
   onOpenAdvanced,
@@ -258,12 +284,33 @@ export function ShareView({
 
               <HStack gap={2} wrap="wrap">
                 {mode === 'send' && !transferLocked && !needsReselect && (
-                  <Button
-                    label="Add files"
-                    variant="secondary"
-                    icon={<Icon icon={Plus} />}
-                    onClick={onAddMoreFiles}
-                  />
+                  <>
+                    <Button
+                      label="Add files"
+                      variant="secondary"
+                      icon={<Icon icon={Plus} />}
+                      onClick={onAddMoreFiles}
+                    />
+                    <DropdownMenu
+                      alignment="start"
+                      renderTrigger={props => (
+                        <Button
+                          label="Add more"
+                          variant="secondary"
+                          endContent={<Icon icon={ChevronDown} size="sm" />}
+                          data-action="add-more"
+                          {...props}
+                        />
+                      )}
+                      items={[
+                        { label: 'Select Folder', icon: <Icon icon={FolderOpen} size="sm" />, onClick: onAddFolder },
+                        { label: 'Photos & Videos', icon: <Icon icon={Image} size="sm" />, onClick: onAddPhotos },
+                        { label: 'Share Text', icon: <Icon icon={FileText} size="sm" />, onClick: onShareText },
+                        { label: 'Share Link', icon: <Icon icon={Link2} size="sm" />, onClick: onShareLink },
+                        { label: 'Clipboard', icon: <Icon icon={Clipboard} size="sm" />, onClick: onOpenClipboard }
+                      ]}
+                    />
+                  </>
                 )}
                 <Button
                   label={qrVisible ? 'Hide QR' : 'Show QR'}
