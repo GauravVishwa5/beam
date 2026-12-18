@@ -147,14 +147,28 @@ export function HomeView({
         </VStack>
 
         <footer className="beam-footer">
-          <HStack gap={2} hAlign="center" vAlign="center" wrap="wrap">
-            <Text type="supporting" size="sm" color="secondary">
-              Direct encrypted sharing
-            </Text>
-            <Link href="/privacy.html" isExternalLink size="sm">
-              Privacy
-            </Link>
-          </HStack>
+          <VStack gap={1} hAlign="center">
+            <HStack gap={2} hAlign="center" vAlign="center" wrap="wrap">
+              <Text type="supporting" size="sm" color="secondary">
+                Direct encrypted sharing
+              </Text>
+              <Link href="/privacy.html" isExternalLink size="sm">
+                Privacy
+              </Link>
+            </HStack>
+            <HStack gap={2} hAlign="center" vAlign="center" wrap="wrap">
+              <Text type="supporting" size="sm" color="secondary">
+                © 2026 Gaurav Vishwakarma
+              </Text>
+              <Link
+                href="https://www.linkedin.com/in/gaurav-vishwakarma-678794262/"
+                isExternalLink
+                size="sm"
+              >
+                LinkedIn
+              </Link>
+            </HStack>
+          </VStack>
         </footer>
       </VStack>
     </main>
