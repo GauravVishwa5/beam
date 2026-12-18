@@ -58,12 +58,7 @@
     color: var(--color-text-primary);
   }
 
-  .beam-brand svg {
-    width: 28px;
-    height: 20px;
-    fill: var(--color-accent);
-    flex-shrink: 0;
-  }
+  .beam-brand img { width: 32px; height: 32px; flex-shrink: 0; }
 
   .beam-hero-copy h1 {
     overflow-wrap: break-word;

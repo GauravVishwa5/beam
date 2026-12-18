@@ -42,9 +42,7 @@ export function AppHeader({
         heading={
           <HStack gap={2} vAlign="center">
             <span className="beam-brand">
-              <svg viewBox="0 0 36 24" aria-hidden="true">
-                <path d="M0 23 10 1h7L7 23zm10 0L20 1h7L17 23zm10 0L30 1h6L27 23z" />
-              </svg>
+              <img src="/icon.svg" width="32" height="32" alt="" />
               <Text weight="bold" size="xl">Beam</Text>
             </span>
           </HStack>
