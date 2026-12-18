@@ -18,14 +18,14 @@ export const beamTheme = {
   __built: true,
   tokens: {
     "--radius-none": "0px",
-    "--radius-inner": "6px",
-    "--radius-element": "12px",
-    "--radius-container": "18px",
-    "--radius-page": "42px",
+    "--radius-inner": "9px",
+    "--radius-element": "18px",
+    "--radius-container": "27px",
+    "--radius-page": "63px",
     "--radius-full": "9999px",
     "--font-family-body": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
     "--font-family-heading": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
-    "--color-background-body": "light-dark(#f5f4fb, #141422)",
+    "--color-background-body": "light-dark(#f7f7fd, #12121f)",
     "--color-background-surface": "light-dark(#fcfcff, #1d1d2f)",
     "--color-background-card": "light-dark(#fcfcff, #1d1d2f)",
     "--color-background-popover": "light-dark(#fcfcff, #1d1d2f)",
@@ -45,12 +45,24 @@ export const beamTheme = {
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
     "--color-text-secondary": "light-dark(#434359, #9b9cb2)",
     "--color-icon-secondary": "light-dark(#64657d, #9b9cb2)",
-    "--color-accent": "light-dark(#604cec, #9da0ff)",
+    "--color-accent": "light-dark(#593de4, #9da0ff)",
     "--color-on-accent": "light-dark(#fcfcff, #121222)",
-    "--color-accent-muted": "light-dark(#cfd2ef, #3d3299)",
-    "--color-text-accent": "light-dark(#553fda, #bfc3ee)",
-    "--color-icon-accent": "light-dark(#553fda, #bfc3ee)",
-    "--focus-outline-color": "light-dark(#604cec, #9da0ff)"
+    "--color-accent-muted": "light-dark(#cfd2ef, #3e319a)",
+    "--color-text-accent": "light-dark(#4f2fd2, #bfc2ef)",
+    "--color-icon-accent": "light-dark(#4f2fd2, #bfc2ef)",
+    "--focus-outline-color": "light-dark(#593de4, #9da0ff)",
+    "--flight-ink": "light-dark(#332481, #403193)",
+    "--flight-line": "light-dark(#9586ed, #9586ed)",
+    "--flight-lilac": "light-dark(#c1b7ff, #c1b7ff)",
+    "--flight-paper": "light-dark(#ffffff, #ffffff)",
+    "--flight-purple": "light-dark(#583be4, #7156fa)",
+    "--flight-light": "light-dark(#846bff, #9c8aff)",
+    "--flight-mint": "light-dark(#8ceac5, #8ceac5)",
+    "--flight-teal": "light-dark(#187659, #187659)",
+    "--flight-sun": "light-dark(#fff3b5, #fff3b5)",
+    "--flight-peach": "light-dark(#ffc498, #ffc498)",
+    "--flight-coral": "light-dark(#f47d58, #f47d58)",
+    "--flight-shadow": "light-dark(#ebe9fa, #303048)"
   },
   components: {
     "item": {
@@ -216,7 +228,7 @@ export const beamTheme = {
       }
     },
     "radius": {
-      "base": 4,
+      "base": 6,
       "multiplier": 1.5
     }
   },

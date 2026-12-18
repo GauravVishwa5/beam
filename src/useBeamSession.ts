@@ -309,7 +309,7 @@ export function useBeamSession() {
       }
       entries[item.path] = new Uint8Array(await item.file.arrayBuffer())
     }
-    const href = URL.createObjectURL(new Blob([BeamLib.zipSync(entries, { level: 0 })]))
+    const href = URL.createObjectURL(new Blob([new Uint8Array(BeamLib.zipSync(entries, { level: 0 }))]))
     triggerDownload(href, 'Beam.zip')
     setTimeout(() => URL.revokeObjectURL(href), 60000)
   }, [inform, triggerDownload])
@@ -604,8 +604,8 @@ export function useBeamSession() {
       const engine = setup(
         p.channel,
         null,
-        f => handleReceivedFile(f),
-        h => recordHistory(h, p.name),
+        (f: TaggedFile) => handleReceivedFile(f),
+        (h: Parameters<typeof recordHistory>[0]) => recordHistory(h, p.name),
         p.pc,
         {
           headless: true,
@@ -701,8 +701,8 @@ export function useBeamSession() {
       guestEngineRef.current = setup(
         p.channel,
         null,
-        (f, meta) => handleReceivedFile(f, meta),
-        h => recordHistory(h, p.name || 'Sender'),
+        handleReceivedFile,
+        (h: Parameters<typeof recordHistory>[0]) => recordHistory(h, p.name || 'Sender'),
         p.pc,
         {
           headless: true,
@@ -975,8 +975,8 @@ export function useBeamSession() {
         guestEngineRef.current = setup(
           null,
           null,
-          (f, meta) => handleReceivedFile(f, meta),
-          h => recordHistory(h, 'Sender'),
+          handleReceivedFile,
+          (h: Parameters<typeof recordHistory>[0]) => recordHistory(h, 'Sender'),
           null,
           {
             headless: true,

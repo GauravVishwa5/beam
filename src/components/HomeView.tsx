@@ -3,12 +3,13 @@ import { HStack } from '@astryxdesign/core/HStack'
 import { Heading } from '@astryxdesign/core/Heading'
 import { Text } from '@astryxdesign/core/Text'
 import { Button } from '@astryxdesign/core/Button'
-import { FileInput } from '@astryxdesign/core/FileInput'
+import { Flight } from './Flight'
 import { Banner } from '@astryxdesign/core/Banner'
 import { Link } from '@astryxdesign/core/Link'
 import { Icon } from '@astryxdesign/core/Icon'
 import {
   Upload,
+  LockKeyhole,
   FolderOpen,
   Image,
   FileText,
@@ -26,7 +27,6 @@ interface HomeViewProps {
   onShareLinkClick: () => void
   onClipboardClick: () => void
   onReceiveClick: () => void
-  onFilesAdded: (files: File[]) => void
 }
 
 export function HomeView({
@@ -37,8 +37,7 @@ export function HomeView({
   onShareTextClick,
   onShareLinkClick,
   onClipboardClick,
-  onReceiveClick,
-  onFilesAdded
+  onReceiveClick
 }: HomeViewProps) {
   return (
     <main id="home" className="beam-container beam-main">
@@ -52,34 +51,19 @@ export function HomeView({
           />
         )}
 
-        <VStack gap={2} className="beam-hero-copy">
+        <VStack gap={3} hAlign="center" className="beam-hero-copy">
           <Heading level={1} type="display-2" textWrap="balance">
-            Share anything. Instantly.
+            Share anything. <em>Instantly.</em>
           </Heading>
           <Text as="p" type="large" color="secondary">
-            Send files directly between devices. No accounts. No installation.
+            Send files directly between devices. No sign-up or installation.
           </Text>
         </VStack>
 
-        <VStack gap={3} id="dropzone">
-          <FileInput
-            label="Select or drop files to share"
-            isLabelHidden
-            mode="dropzone"
-            isMultiple
-            maxFiles={100}
-            isDisabled={unsupported}
-            placeholder="Drop files here, or browse your device"
-            description="Direct browser-to-browser encryption with no permanent server storage"
-            value={null}
-            onChange={files => {
-              if (!files) return
-              const list = Array.isArray(files) ? files : [files]
-              if (list.length) onFilesAdded(list)
-            }}
-          />
-
-          <HStack gap={2} wrap="wrap" vAlign="center">
+        <VStack gap={4} hAlign="center" id="dropzone">
+          <Flight />
+          <Heading level={2}>Drop files here</Heading>
+          <HStack gap={2} hAlign="center" className="beam-primary" vAlign="center">
             <Button
               label="Select Files"
               variant="primary"
@@ -89,9 +73,20 @@ export function HomeView({
               data-action="files"
               onClick={onSelectFilesClick}
             />
+            <Button label="Receive" variant="secondary" size="lg" icon={<Icon icon={Download} />}
+              isDisabled={unsupported} data-action="receive" onClick={onReceiveClick} />
+          </HStack>
+          <HStack gap={1.5} vAlign="center" className="beam-assurance">
+            <Icon icon={LockKeyhole} size="sm" />
+            <Text type="supporting" size="sm" color="secondary">Encrypted in transit</Text>
+          </HStack>
+        </VStack>
+
+        <VStack gap={1} hAlign="center">
+          <HStack gap={1} wrap="wrap" hAlign="center" className="beam-shortcuts">
             <Button
-              label="Select Folder"
-              variant="secondary"
+              label="Folder"
+              variant="ghost"
               size="lg"
               icon={<Icon icon={FolderOpen} />}
               isDisabled={unsupported}
@@ -99,8 +94,8 @@ export function HomeView({
               onClick={onSelectFolderClick}
             />
             <Button
-              label="Photos & Videos"
-              variant="secondary"
+              label="Photos"
+              variant="ghost"
               size="lg"
               icon={<Icon icon={Image} />}
               isDisabled={unsupported}
@@ -108,8 +103,8 @@ export function HomeView({
               onClick={onSelectPhotosClick}
             />
             <Button
-              label="Share Text"
-              variant="secondary"
+              label="Text"
+              variant="ghost"
               size="lg"
               icon={<Icon icon={FileText} />}
               isDisabled={unsupported}
@@ -117,8 +112,8 @@ export function HomeView({
               onClick={onShareTextClick}
             />
             <Button
-              label="Share Link"
-              variant="secondary"
+              label="Link"
+              variant="ghost"
               size="lg"
               icon={<Icon icon={Link2} />}
               isDisabled={unsupported}
@@ -127,21 +122,12 @@ export function HomeView({
             />
             <Button
               label="Clipboard"
-              variant="secondary"
+              variant="ghost"
               size="lg"
               icon={<Icon icon={Clipboard} />}
               isDisabled={unsupported}
               data-action="clipboard"
               onClick={onClipboardClick}
-            />
-            <Button
-              label="Receive"
-              variant="secondary"
-              size="lg"
-              icon={<Icon icon={Download} />}
-              isDisabled={unsupported}
-              data-action="receive"
-              onClick={onReceiveClick}
             />
           </HStack>
         </VStack>
@@ -149,9 +135,7 @@ export function HomeView({
         <footer className="beam-footer">
           <VStack gap={1} hAlign="center">
             <HStack gap={2} hAlign="center" vAlign="center" wrap="wrap">
-              <Text type="supporting" size="sm" color="secondary">
-                Direct encrypted sharing
-              </Text>
+
               <Link href="/features.html" isExternalLink size="sm">
                 Features
               </Link>

@@ -1,4 +1,4 @@
-const version='beam-shell-v4.3'
+const version='beam-shell-v5.0'
 const assets=['/','/style.css','/app.js','/network.js','/transfer.js','/identity.js','/vendor.js','/manifest.webmanifest','/icon.svg','/icon192.png','/icon512.png','/privacy.html','/faq.html','/features.html']
 self.oninstall=e=>e.waitUntil(caches.open(version).then(cache=>cache.addAll(assets)))
 self.onactivate=e=>e.waitUntil((async()=>{

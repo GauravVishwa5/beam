@@ -166,7 +166,8 @@ export function Dialogs({
   const submitReceive = () => {
     const v = receiveInput.trim()
     const token = v.startsWith(location.origin + '/#') ? v.split('#')[1] : v
-    const numeric = /^\d{6}$/.test(v)
+    const digits = v.replace(/[\s-]/g, '')
+    const numeric = /^\d{6}$/.test(digits)
     if (!numeric && !/^[a-f0-9]{48}$/.test(token)) {
       return onInform('Enter a 6-digit code or valid Beam sharing link', true)
     }
@@ -174,7 +175,7 @@ export function Dialogs({
     if (!numeric) {
       location.hash = '#' + token
     } else {
-      onJoinCodeOrLink({ code: v, password: receivePw })
+      onJoinCodeOrLink({ code: digits, password: receivePw })
     }
   }
 
@@ -192,7 +193,7 @@ export function Dialogs({
           <DialogHeader title="Receive files" onOpenChange={open => { if (!open) onClose() }} />
           <TextInput
             label="Sharing link or 6-digit code"
-            placeholder="123456"
+            placeholder="123 456 or paste a link"
             value={receiveInput}
             onChange={setReceiveInput}
             onEnter={submitReceive}

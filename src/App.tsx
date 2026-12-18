@@ -84,7 +84,6 @@ function BeamShell({ onThemeChange }: { onThemeChange: (mode: ThemePref) => void
           onShareLinkClick={() => beam.setActiveDialog({ type: 'editor', kind: 'links' })}
           onClipboardClick={openClipboard}
           onReceiveClick={() => beam.setActiveDialog({ type: 'receive' })}
-          onFilesAdded={beam.addSenderFiles}
         />
       )}
 

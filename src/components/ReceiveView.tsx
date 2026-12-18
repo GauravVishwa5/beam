@@ -167,13 +167,13 @@ export function ReceiveView({
             <VStack gap={3}>
               <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
                 <Heading level={2}>Received</Heading>
-                <Button
+                {receivedItems.length > 1 && <Button
                   label="Save all as ZIP"
                   variant="secondary"
                   size="sm"
                   icon={<Icon icon={Archive} />}
                   onClick={onSaveZip}
-                />
+                />}
               </HStack>
 
               {receivedItems.map(item => (
@@ -210,14 +210,7 @@ export function ReceiveView({
                           onClick={() => onPreviewItem(item)}
                         />
                       )}
-                      <Button
-                        label="Save a copy"
-                        variant="secondary"
-                        size="sm"
-                        icon={<Icon icon={Download} />}
-                        href={item.url}
-                        download={item.name}
-                      />
+                      <a className="beam-download" href={item.url} download={item.name}><Icon icon={Download} /> Save a copy</a>
                       <Button
                         label="Dismiss"
                         variant="ghost"

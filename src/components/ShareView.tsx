@@ -92,20 +92,20 @@ export function ShareView({
   onReject,
   onResetHome
 }: ShareViewProps) {
-  const [qrVisible, setQrVisible] = useState(true)
+  const [qrVisible, setQrVisible] = useState(() => !window.matchMedia("(max-width: 640px)").matches)
   const [qrDataUrl, setQrDataUrl] = useState<string>('')
   const qrCanvasRef = useRef<HTMLCanvasElement | null>(null)
 
   const shareUrl = invite?.token ? `${location.origin}/#${invite.token}` : ''
 
   useEffect(() => {
-    if (!shareUrl || !qrCanvasRef.current || !qrVisible) return
+    if (linkRevoked || !shareUrl || !qrCanvasRef.current || !qrVisible) return
     let active = true
     BeamLib.qr.toCanvas(qrCanvasRef.current, shareUrl, { width: 224, margin: 2 }).then(() => {
       if (active && qrCanvasRef.current) setQrDataUrl(qrCanvasRef.current.toDataURL())
     }).catch(() => {})
     return () => { active = false }
-  }, [shareUrl, qrVisible])
+  }, [shareUrl, qrVisible, linkRevoked])
 
   const displayFiles: FileMeta[] = selectedFiles.length
     ? selectedFiles.map(f => ({
@@ -128,7 +128,7 @@ export function ShareView({
           <Heading level={1}>{mode === 'drop' ? 'Request files' : 'Share files'}</Heading>
           <Button
             label="Cancel Sharing"
-            variant="destructive"
+            variant="ghost"
             icon={<Icon icon={X} />}
             onClick={onCancelSharing}
           />
@@ -156,8 +156,8 @@ export function ShareView({
         {needsReselect && (
           <Banner
             status="warning"
-            title="Page refreshed — reselect your original file(s) to continue"
-            description="For privacy, browsers clear local file access when a page reloads. Your sharing link and session remain active."
+            title="Select your original files again"
+            description="Your link is still active. Select the same files to continue sharing."
             collapsible={false}
             endContent={
               <Button
@@ -186,8 +186,8 @@ export function ShareView({
         ))}
 
         <Card padding={5}>
-          <div className={qrVisible ? 'beam-share-grid' : undefined}>
-            {qrVisible && (
+          <div className={qrVisible && !linkRevoked ? 'beam-share-grid' : undefined}>
+            {qrVisible && !linkRevoked && (
               <VStack gap={2} hAlign="center">
                 <div className="beam-qr-box">
                   <canvas
@@ -202,18 +202,14 @@ export function ShareView({
                   </Text>
                 )}
                 {qrDataUrl && (
-                  <Button
-                    label="Download QR"
-                    variant="ghost"
-                    size="sm"
-                    href={qrDataUrl}
-                    download="Beam-QR.png"
-                  />
+                  <a className="beam-download" href={qrDataUrl} download="Beam-QR.png">Download QR</a>
                 )}
               </VStack>
             )}
 
             <VStack gap={3}>
+              <Heading level={2}>{mode === 'drop' ? 'Your request link' : 'Your sharing link'}</Heading>
+              <Text as="p" color="secondary" size="sm">Send this link privately. Keep this tab open until the transfer finishes.</Text>
               <HStack gap={1.5} vAlign="center">
                 <StatusDot variant={dotTone} label={statusText} />
                 <Text weight="semibold" size="sm">{statusText}</Text>
@@ -295,7 +291,7 @@ export function ShareView({
                       alignment="start"
                       renderTrigger={props => (
                         <Button
-                          label="Add more"
+                          label="More options"
                           variant="secondary"
                           endContent={<Icon icon={ChevronDown} size="sm" />}
                           data-action="add-more"
@@ -313,14 +309,15 @@ export function ShareView({
                   </>
                 )}
                 <Button
-                  label={qrVisible ? 'Hide QR' : 'Show QR'}
+                  label={qrVisible ? 'Hide QR' : 'QR & code'}
+                  isDisabled={linkRevoked || !shareUrl}
                   variant="ghost"
                   icon={<Icon icon={QrCode} />}
                   onClick={() => setQrVisible(v => !v)}
                 />
                 <Button
                   label="Advanced Settings"
-                  variant="secondary"
+                  variant="ghost"
                   icon={<Icon icon={SlidersHorizontal} />}
                   onClick={onOpenAdvanced}
                 />

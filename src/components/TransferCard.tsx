@@ -17,6 +17,7 @@ interface TransferCardProps {
 }
 
 export function TransferCard({ snapshot }: TransferCardProps) {
+  const pending = !snapshot.started && !snapshot.ended
   const single = snapshot.rows.length === 1
   const primaryLabel = single ? 'Download' : 'Download All'
   const active = snapshot.started && !snapshot.ended && !snapshot.suspended && !snapshot.pausedLocal && !snapshot.pausedRemote
@@ -34,26 +35,26 @@ export function TransferCard({ snapshot }: TransferCardProps) {
 
   return (
     <Card padding={4}>
-      <VStack gap={3} className="transfer" data-ended={snapshot.ended ? '' : undefined}>
+      <VStack gap={3} className="transfer" data-active={active ? 'true' : undefined} data-ended={snapshot.ended ? '' : undefined}>
         <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
-          <Heading level={2}>{snapshot.sending ? 'Sending' : 'Incoming files'}</Heading>
-          <Text type="supporting" size="sm" weight="medium" color="accent" role="status">
+          <Heading level={2}>{snapshot.ended ? 'Transfer summary' : snapshot.sending ? (pending ? 'Ready to send' : 'Sending files') : (pending ? 'Shared with you' : 'Receiving files')}</Heading>
+          {(!pending || snapshot.sending) && <Text type="supporting" size="sm" weight="medium" color="accent" role="status">
             {snapshot.statusText}
-          </Text>
+          </Text>}
         </HStack>
 
-        <ProgressBar
+        {!pending && <ProgressBar
           label={snapshot.sending ? 'Overall send progress' : 'Overall receive progress'}
           value={snapshot.doneBytes || (!snapshot.totalBytes && snapshot.stateKind === 'completed' ? 1 : 0)}
           max={snapshot.totalBytes || 1}
           hasValueLabel
           variant={barVariant}
           formatValueLabel={() => `${snapshot.percent}%`}
-        />
+        />}
 
         <HStack hAlign="between" wrap="wrap" gap={2}>
           <Text type="supporting" size="sm" hasTabularNumbers>
-            {formatBytes(snapshot.doneBytes)} / {formatBytes(snapshot.totalBytes)}
+            {pending ? `${snapshot.rows.length} ${single ? 'file' : 'files'} · ` : `${formatBytes(snapshot.doneBytes)} / `}{formatBytes(snapshot.totalBytes)}
           </Text>
           {speedLabel && (
             <Text type="supporting" size="sm" color="secondary" hasTabularNumbers>
@@ -70,7 +71,7 @@ export function TransferCard({ snapshot }: TransferCardProps) {
                 <VStack gap={0.5}>
                   <Text weight="medium" size="sm">{row.meta.path}</Text>
                   <Text type="supporting" size="xsm" color="secondary" hasTabularNumbers>
-                    {row.state} ({formatBytes(row.offset)} / {formatBytes(row.meta.size)})
+                    {pending ? formatBytes(row.meta.size) : `${row.state} (${formatBytes(row.offset)} / ${formatBytes(row.meta.size)})`}
                   </Text>
                 </VStack>
                 {row.canSkip && (
@@ -82,7 +83,7 @@ export function TransferCard({ snapshot }: TransferCardProps) {
                   />
                 )}
               </HStack>
-              {snapshot.rows.length > 1 && (
+              {!pending && snapshot.rows.length > 1 && (
                 <ProgressBar
                   label={row.meta.path}
                   isLabelHidden
@@ -184,11 +185,11 @@ export function TransferCard({ snapshot }: TransferCardProps) {
           </HStack>
         )}
 
-        <Collapsible trigger={<Text type="supporting" size="sm">Transfer details</Text>} defaultIsOpen={false}>
+        {!pending && <Collapsible trigger={<Text type="supporting" size="sm">Transfer details</Text>} defaultIsOpen={false}>
           <Text type="supporting" size="sm" color="secondary" hasTabularNumbers>
             Average speed {formatBytes(snapshot.avgBytesPerSec)}/s
           </Text>
-        </Collapsible>
+        </Collapsible>}
       </VStack>
     </Card>
   )
