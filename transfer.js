@@ -67,13 +67,129 @@ function safeKey(s) {
 
 export function setup(initialChannel, root, onReceived, onHistory, initialPc, options = {}) {
   const sessionKey = options?.sessionKey || ''
+  const headless = !!options?.headless
   let channel = null, pc = null, ac = null
   let chunk = 16384 - 16
   let outgoing = null, incoming = null, closed = false, suspended = false
   let queued = 0, pending = Promise.resolve()
   let period = performance.now(), offers = 0, messages = 0
 
+  function stubEl() {
+    return {
+      textContent: '',
+      className: '',
+      role: '',
+      max: 1,
+      value: 0,
+      hidden: false,
+      disabled: false,
+      classList: { toggle() {}, remove() {}, add() {} },
+      setAttribute() {},
+      replaceChildren() {},
+      remove() {}
+    }
+  }
+  const makeNode = (parent, tag, label = '') => headless ? stubEl() : node(parent, tag, label)
+  const makeButton = (parent, label, handler, cls = '') => headless ? stubEl() : button(parent, label, handler, cls)
+
+  function emitSnapshot(b) {
+    if (!options?.onSnapshot) return
+    if (!b || b.dismissed) {
+      try { options.onSnapshot(null) } catch {}
+      return
+    }
+    const done = b.rows.reduce((n, r) => n + r.offset, 0)
+    const max = b.total || 1
+    const val = done || (!b.total && b.rows.length > 0 && b.rows.every(r => r.state === 'Verified') ? 1 : 0)
+    const pct = Math.floor(val / max * 100)
+    const active = b.started && !b.ended && !suspended && !b.local && !b.remote
+    const eta = active && b.rate > 0 && done < b.total ? Math.ceil((b.total - done) / b.rate) : 0
+    const now = performance.now()
+    const elapsedBytes = Math.max(0, done - (b.resumedFrom || 0))
+    const avg = Math.round(elapsedBytes * 1000 / Math.max(1, now - b.start))
+    const single = b.rows.length === 1
+    const simpleSingle = single && !b.rows[0].meta.path.includes('/')
+    const canSaveFile = !!(simpleSingle && typeof window !== 'undefined' && window.showSaveFilePicker)
+    const canSaveDir = !!(typeof window !== 'undefined' && window.showDirectoryPicker)
+    const canAutoMemory = b.total <= cap
+    const canLargeFile = !canAutoMemory && !!((single && typeof window !== 'undefined' && window.showSaveFilePicker && (simpleSingle || !window.showDirectoryPicker)) || canSaveDir)
+    try {
+      options.onSnapshot({
+        id: b.id,
+        sending: b.sending,
+        started: !!b.started,
+        ended: !!b.ended,
+        offered: !!b.offered,
+        waitingReselect: !!b.waitingReselect,
+        suspended,
+        pausedLocal: !!b.local,
+        pausedRemote: !!b.remote,
+        statusText: b.status?.textContent || '',
+        stateKind: b.stateKind || (b.sending ? 'waiting' : 'ready'),
+        totalBytes: b.total,
+        doneBytes: done,
+        percent: pct,
+        rateBytesPerSec: active ? b.rate : 0,
+        avgBytesPerSec: avg,
+        etaSeconds: eta,
+        canAutoMemory,
+        canSaveFile,
+        canSaveDir,
+        canLargeFile,
+        oversizedUnsupported: !canAutoMemory && !canLargeFile,
+        hasRetryableFailed: !!(b.sending && b.ended && !closed && b.rows.some(r => r.state === 'Failed' && r.file)),
+        rows: b.rows.map((r, index) => ({
+          index,
+          meta: r.meta,
+          state: r.state,
+          offset: r.offset,
+          finished: !!r.finished,
+          canSkip: !!(r.file && !r.finished && r.state === 'Queued')
+        })),
+        actions: {
+          acceptAuto: () => b.acceptMethod?.('auto'),
+          acceptFile: () => b.acceptMethod?.('file'),
+          acceptDir: () => b.acceptMethod?.('dir'),
+          decline: () => end(b, 'Cancelled'),
+          togglePause: () => {
+            if (!b.started || b.ended) return
+            b.local = !b.local
+            status(b)
+            emit(b, 'pause', b.local)
+            refresh(b, true)
+            if (b.sending) pump(b).catch(close)
+          },
+          cancel: () => end(b, 'Cancelled'),
+          skip: idx => {
+            const r = b.rows[idx]
+            if (!r || !r.file || r.state !== 'Queued' || !alive(b)) return
+            finishRow(b, r, 'Cancelled')
+            emit(b, 'skip', idx)
+          },
+          retryFailed: () => {
+            const failed = b.rows.filter(r => r.state === 'Failed')
+            if (!failed.length || closed || !failed.every(r => r.file)) return
+            if (outgoing) {
+              b.status.textContent = 'Finish the current queue before retrying.'
+              emitSnapshot(b)
+              return
+            }
+            send(failed.map(r => r.file))
+          },
+          dismiss: () => {
+            b.dismissed = true
+            cleanupOpfs(b).catch(() => {})
+            if (!headless) b.view.remove()
+            emitSnapshot(null)
+          }
+        }
+      })
+    } catch {}
+  }
+
   function notifyState(b, state, extra = {}) {
+    if (b) b.stateKind = state
+    emitSnapshot(b)
     try {
       options?.onStateChange?.({
         id: b?.id ?? null,
@@ -197,6 +313,7 @@ export function setup(initialChannel, root, onReceived, onHistory, initialPc, op
       count('Verified') + ' verified · ' + count('Queued') + ' queued · ' +
       count('Failed') + ' failed · ' + count('Cancelled') + ' cancelled'
     if (b.current) drawRow(b.current)
+    emitSnapshot(b)
   }
 
   function drawRow(r) {
@@ -241,15 +358,17 @@ export function setup(initialChannel, root, onReceived, onHistory, initialPc, op
     if (b.sending) {
       const failed = b.rows.filter(r => r.state === 'Failed')
       if (failed.length && !closed && failed.every(r => r.file)) {
-        button(b.controls, 'Retry failed files', () => {
+        makeButton(b.controls, 'Retry failed files', () => {
           if (outgoing) return b.status.textContent = 'Finish the current queue before retrying.'
           send(failed.map(r => r.file))
         })
       }
     }
-    button(b.controls, 'Dismiss', () => {
+    makeButton(b.controls, 'Dismiss', () => {
+      b.dismissed = true
       cleanupOpfs(b).catch(() => {})
-      b.view.remove()
+      if (!headless) b.view.remove()
+      emitSnapshot(null)
     })
     const stateKind = msg === 'Cancelled' ? 'cancelled' :
       msg.startsWith('Transfer completed') ? 'completed' : 'failed'
@@ -292,22 +411,22 @@ export function setup(initialChannel, root, onReceived, onHistory, initialPc, op
       start: now, sample: now, last: 0, rate: 0, resumedFrom: 0,
       opfsKeys: new Set(), opfsDir: null
     }
-    b.view = node(root, 'section')
-    const old = root.querySelectorAll?.('.transfer[data-ended]')
+    b.view = makeNode(root, 'section')
+    const old = headless ? null : root?.querySelectorAll?.('.transfer[data-ended]')
     if (old?.length >= 6) old[0].remove()
     b.view.className = 'transfer'
-    node(b.view, 'h2', sending ? 'Sending' : 'Incoming files')
-    b.status = node(b.view, 'p', sending ? 'Waiting for receiver' : 'Ready to download')
+    makeNode(b.view, 'h2', sending ? 'Sending' : 'Incoming files')
+    b.status = makeNode(b.view, 'p', sending ? 'Waiting for receiver' : 'Ready to download')
     b.status.role = 'status'
-    b.bar = node(b.view, 'progress')
+    b.bar = makeNode(b.view, 'progress')
     b.bar.className = 'beam'
     b.bar.setAttribute('aria-label', sending ? 'Sent' : 'Received')
-    b.stats = node(b.view, 'p')
-    const details = node(b.view, 'details')
-    node(details, 'summary', 'Transfer details')
-    b.details = node(details, 'p')
-    b.list = node(b.view, 'ol')
-    b.controls = node(b.view, 'div')
+    b.stats = makeNode(b.view, 'p')
+    const details = makeNode(b.view, 'details')
+    makeNode(details, 'summary', 'Transfer details')
+    b.details = makeNode(details, 'p')
+    b.list = makeNode(b.view, 'ol')
+    b.controls = makeNode(b.view, 'div')
     b.interval = setInterval(() => refresh(b), 1000)
     return b
   }
@@ -315,14 +434,14 @@ export function setup(initialChannel, root, onReceived, onHistory, initialPc, op
   function add(b, meta, file) {
     validate(meta)
     check(b.rows.length < 100)
-    const item = node(b.list, 'li')
+    const item = makeNode(b.list, 'li')
     const kindLabel = meta.kind && meta.kind !== 'file' ? meta.kind : (meta.type || 'File')
-    node(item, 'div', meta.path + ' · ' + kindLabel + ' · ' + bytes(meta.size))
-    const r = { meta, file, state: 'Queued', offset: 0, flushed: 0, stageLen: 0, label: node(item, 'small'), bar: node(item, 'progress') }
+    makeNode(item, 'div', meta.path + ' · ' + kindLabel + ' · ' + bytes(meta.size))
+    const r = { meta, file, state: 'Queued', offset: 0, flushed: 0, stageLen: 0, label: makeNode(item, 'small'), bar: makeNode(item, 'progress') }
     r.bar.max = meta.size || 1
     r.bar.setAttribute('aria-label', meta.path)
     const i = b.rows.push(r) - 1
-    if (file) r.skip = button(item, 'Skip', () => {
+    if (file) r.skip = makeButton(item, 'Skip', () => {
       if (r.state !== 'Queued' || !alive(b)) return
       finishRow(b, r, 'Cancelled')
       emit(b, 'skip', i)
@@ -330,6 +449,7 @@ export function setup(initialChannel, root, onReceived, onHistory, initialPc, op
     b.total += meta.size
     for (const row of b.rows) row.bar.hidden = b.rows.length === 1
     drawRow(r)
+    emitSnapshot(b)
   }
 
   function status(b) {
@@ -365,21 +485,22 @@ export function setup(initialChannel, root, onReceived, onHistory, initialPc, op
   function controls(b) {
     b.controls.replaceChildren()
     if (b.waitingReselect) {
-      button(b.controls, 'Select files to resume', () => {
+      makeButton(b.controls, 'Select files to resume', () => {
         const input = document.createElement('input')
         input.type = 'file'
         input.multiple = true
         input.onchange = () => {
           if (!input.files?.length) return
           try { provideFiles([...input.files]) }
-          catch (e) { b.status.textContent = e.message }
+          catch (e) { b.status.textContent = e.message; emitSnapshot(b) }
         }
         input.click()
       }, 'primary')
-      button(b.controls, 'Cancel', () => end(b, 'Cancelled'))
+      makeButton(b.controls, 'Cancel', () => end(b, 'Cancelled'))
+      emitSnapshot(b)
       return
     }
-    const pause = button(b.controls, b.local ? 'Resume' : 'Pause', () => {
+    const pause = makeButton(b.controls, b.local ? 'Resume' : 'Pause', () => {
       b.local = !b.local
       pause.textContent = b.local ? 'Resume' : 'Pause'
       status(b)
@@ -387,7 +508,8 @@ export function setup(initialChannel, root, onReceived, onHistory, initialPc, op
       refresh(b, true)
       if (b.sending) pump(b).catch(close)
     })
-    button(b.controls, 'Cancel', () => end(b, 'Cancelled'))
+    makeButton(b.controls, 'Cancel', () => end(b, 'Cancelled'))
+    emitSnapshot(b)
   }
 
   function offer(b) {
@@ -409,7 +531,7 @@ export function setup(initialChannel, root, onReceived, onHistory, initialPc, op
         }
       } catch (e) {
         b.picking = false
-        if (e?.name !== 'AbortError') b.status.textContent = e.message
+        if (e?.name !== 'AbortError') { b.status.textContent = e.message; emitSnapshot(b) }
         return
       }
       if (!alive(b)) return
@@ -421,32 +543,34 @@ export function setup(initialChannel, root, onReceived, onHistory, initialPc, op
       controls(b)
       next(b)
     }
+    b.acceptMethod = accept
 
     const single = b.rows.length === 1
     const simpleSingle = single && !b.rows[0].meta.path.includes('/')
     const primaryLabel = single ? 'Download' : 'Download All'
 
     if (b.total <= cap) {
-      button(b.controls, primaryLabel, () => accept('auto'), 'primary')
+      makeButton(b.controls, primaryLabel, () => accept('auto'), 'primary')
       if (simpleSingle && window.showSaveFilePicker) {
-        button(b.controls, 'Save to disk…', () => accept('file'), 'secondary')
+        makeButton(b.controls, 'Save to disk…', () => accept('file'), 'secondary')
       } else if (window.showDirectoryPicker) {
-        button(b.controls, 'Save to folder…', () => accept('dir'), 'secondary')
+        makeButton(b.controls, 'Save to folder…', () => accept('dir'), 'secondary')
       }
     } else {
       if (single && window.showSaveFilePicker && (simpleSingle || !window.showDirectoryPicker)) {
-        button(b.controls, 'Download', () => accept('file'), 'primary')
+        makeButton(b.controls, 'Download', () => accept('file'), 'primary')
       } else if (window.showDirectoryPicker) {
-        button(b.controls, primaryLabel, () => accept('dir'), 'primary')
+        makeButton(b.controls, primaryLabel, () => accept('dir'), 'primary')
       } else {
-        const disabledBtn = button(b.controls, primaryLabel, () => {}, 'primary')
+        const disabledBtn = makeButton(b.controls, primaryLabel, () => {}, 'primary')
         disabledBtn.disabled = true
         const msg = 'This file is larger than 64 MiB. Open this link in Chrome or Edge on desktop to save large files directly to disk.'
-        node(b.controls, 'p', msg)
+        makeNode(b.controls, 'p', msg)
         b.status.textContent = msg
       }
     }
-    button(b.controls, 'Decline', () => end(b, 'Cancelled'))
+    makeButton(b.controls, 'Decline', () => end(b, 'Cancelled'))
+    emitSnapshot(b)
   }
 
   async function next(b) {

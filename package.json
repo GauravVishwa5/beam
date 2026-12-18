@@ -5,7 +5,13 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "build": "esbuild vendor-entry.js --bundle --minify --global-name=BeamLib --outfile=vendor.js",
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs",
+    "typecheck": "npx tsc --noEmit",
+    "build:vendor": "esbuild vendor-entry.js --bundle --minify --global-name=BeamLib --outfile=vendor.js",
+    "build:theme": "npx astryx theme build src/themes/beamTheme.ts --out src/themes/beam.css",
+    "build:js": "esbuild src/main.tsx --bundle --minify --format=esm --external:/network.js --external:/transfer.js --external:/identity.js --outfile=client.js",
+    "build:css": "esbuild src/styles.css --bundle --minify --outfile=style.css",
+    "build": "npm run build:vendor && npm run build:theme && npm run build:js && npm run build:css && node -e \"require('fs').copyFileSync('client.js','app.js')\"",
     "prestart": "npm run build"
   },
   "keywords": [],
@@ -13,14 +19,23 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@astryxdesign/core": "0.7.28",
+    "@astryxdesign/theme-neutral": "0.7.28",
     "@noble/hashes": "^2.5.0",
+    "@stylexjs/stylex": "^0.19.2",
     "esbuild": "^0.28.2",
     "fflate": "^0.8.4",
     "jsqr": "^1.4.0",
+    "lucide-react": "^1.94.0",
     "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "ws": "^8.23.3"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "0.7.28",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.1"
   }
 }

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#6956f5">
-<title>Beam · Private sharing</title>
+<meta name="theme-color" content="#604cec">
+<meta name="description" content="Share files, folders, text, and links directly between devices with encrypted peer-to-peer transfers and automatic recovery.">
+<title>Beam, private direct file sharing</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg">
 <link rel="apple-touch-icon" href="/icon192.png">
@@ -13,106 +14,6 @@
 <script type="module" src="/app.js"></script>
 </head>
 <body>
-<header class="top">
-  <strong class="brand">
-    <svg viewBox="0 0 36 24" aria-hidden="true"><path d="M0 23 10 1h7L7 23zm10 0L20 1h7L17 23zm10 0L30 1h6L27 23z"/></svg>
-    <span>Beam</span>
-  </strong>
-  <span id="status" role="status"></span>
-  <nav aria-label="Utilities">
-    <button type="button" data-action="more" title="More" aria-label="More">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
-    </button>
-    <button type="button" data-action="theme" title="Theme" aria-label="Theme">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 3v18c12 0 12-18 0-18"/></svg>
-    </button>
-    <button type="button" data-action="settings" title="Settings" aria-label="Settings">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg>
-    </button>
-  </nav>
-</header>
-
-<main id="home">
-  <section class="hero">
-    <div class="hero-copy">
-      <h1>Share anything. <em>Instantly.</em></h1>
-      <p>Send files directly between devices. No accounts. No installation.</p>
-    </div>
-    <svg class="scene" viewBox="0 0 500 340" aria-hidden="true">
-      <defs>
-        <pattern id="keys" width="16" height="13" patternUnits="userSpaceOnUse"><rect width="13" height="10" rx="2" fill="#514997"/></pattern>
-        <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="currentColor" opacity=".17"/></pattern>
-      </defs>
-      <ellipse cx="254" cy="166" rx="245" ry="154" fill="url(#dots)"/>
-      <path d="M31 209l204 116 85-50-199-117zM337 258l74 40 80-45-75-43z" fill="#6255ad" opacity=".16"/>
-      <g transform="matrix(1 .54 0 1 32 27)">
-        <rect x="6" y="-4" width="184" height="148" rx="10" fill="#8179c9"/>
-        <rect width="184" height="148" rx="10" fill="#292750"/>
-        <rect x="8" y="9" width="168" height="126" rx="4" fill="#dcd9ff"/>
-        <circle cx="92" cy="5" r="1.5" fill="#aca8e9"/>
-        <g transform="translate(46 34)">
-          <path d="M0 8Q0 0 8 0h26l10 9h44q7 0 7 7v55H0z" fill="#5746ec"/>
-          <rect x="7" y="14" width="82" height="39" rx="4" fill="white"/>
-          <path d="M0 30q0-7 7-7h85q7 0 6 7l-4 39q0 6-6 6H7q-7 0-7-7z" fill="#8c78ff"/>
-          <path d="M33 58l9-19h6l-9 19zm9 0 9-19h6l-9 19zm9 0 9-19h6l-9 19z" fill="white"/>
-        </g>
-      </g>
-      <path d="M5 191l185 100 58-30v8l-52 30q-6 3-13 0L8 204q-3-2-3-8z" fill="#857ccb"/>
-      <g transform="matrix(1 .54 1 -.56 5 191)">
-        <rect width="184" height="58" rx="5" fill="#c5befc"/>
-        <rect x="12" y="20" width="158" height="36" fill="url(#keys)"/>
-        <rect x="61" y="3" width="62" height="14" rx="3" fill="#a8a1ea"/>
-      </g>
-      <g transform="matrix(1 -.56 0 1 363 127)">
-        <rect x="7" y="4" width="98" height="158" rx="15" fill="#8881cf"/>
-        <rect width="98" height="158" rx="15" fill="#26254b"/>
-        <rect x="6" y="6" width="86" height="146" rx="11" fill="#6956f5"/>
-        <rect x="32" y="10" width="34" height="6" rx="3" fill="#26254b"/>
-        <rect x="30" y="143" width="38" height="3" rx="1.5" fill="#fff"/>
-        <circle cx="49" cy="78" r="26" fill="#6ee7b7"/>
-        <path d="M37 78l8 9 15-18" stroke="#282256" fill="none" stroke-width="5" stroke-linecap="round"/>
-      </g>
-      <path class="beam" d="M141 137Q258 -15 386 151" fill="none" stroke="#8e7dfa" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 12"/>
-      <g transform="translate(229 34) rotate(-10 36 35)">
-        <rect width="77" height="66" rx="9" fill="#8582cb"/>
-        <rect width="74" height="63" rx="8" fill="white"/>
-        <rect width="62" height="51" x="6" y="6" rx="5" fill="#99e5fe"/>
-        <circle cx="48" cy="20" r="8" fill="#fff2ad"/>
-        <path d="M6 45l21-23 29 35H11q-5 0-5-5" fill="#2ab090"/>
-        <path d="M27 57l24-24 17 14v5q0 5-6 5" fill="#197d82"/>
-      </g>
-    </svg>
-  </section>
-
-  <section id="dropzone" class="dropzone" aria-label="File selection and receiving">
-    <div class="dropzone-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-    </div>
-    <h2 class="dropzone-title">Drop files or folders here</h2>
-    <div class="dropzone-actions">
-      <button type="button" data-action="files" class="primary">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6m-3 3 3-3 3 3"/></svg>
-        Select Files
-      </button>
-      <div class="dropzone-secondary">
-        <button type="button" data-action="folders" class="secondary">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>
-          Select Folder
-        </button>
-        <button type="button" data-action="receive" class="secondary">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          Receive
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span>Direct encrypted sharing · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></span>
-  </footer>
-</main>
-
-<main hidden id="workspace"></main>
-<dialog id="modal"></dialog>
+<div id="root"></div>
 </body>
 </html>
