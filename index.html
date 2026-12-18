@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#604cec">
-<title>Beam — Free P2P File Sharing &amp; Instant Transfer Across Devices</title>
-<meta name="description" content="Share files, folders, photos, videos, text, and links directly between devices with encrypted peer-to-peer WebRTC transfers. No accounts, no limits, no server storage.">
-<meta name="keywords" content="Beam, Beam file sharing, P2P file transfer, peer to peer file sharing, send files directly, WebRTC file transfer, share files without account, QR code file share, instant file transfer">
+<title>Beam — Free P2P File Sharing &amp; Instant Browser Transfer</title>
+<meta name="title" content="Beam — Free P2P File Sharing &amp; Instant Browser Transfer">
+<meta name="description" content="Send files, folders, photos, videos, links, and text directly between Android, iPhone, Windows, and Mac using encrypted WebRTC peer-to-peer transfer. No sign-up, no app install, and no server storage.">
+<meta name="keywords" content="Beam, P2P file sharing, WebRTC file transfer, send files browser to browser, Snapdrop alternative, PairDrop alternative, share files without app, free online file transfer, QR code file share">
 <meta name="author" content="Gaurav Vishwakarma">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://beam.andropvs.in/">
@@ -14,13 +15,13 @@
 <meta property="og:site_name" content="Beam">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://beam.andropvs.in/">
-<meta property="og:title" content="Beam — Share anything. Instantly.">
-<meta property="og:description" content="Send files, folders, photos, text, and links directly between devices with end-to-end encrypted WebRTC transfers. No accounts or installation required.">
+<meta property="og:title" content="Beam — Free P2P File Sharing &amp; Instant Transfer Across Devices">
+<meta property="og:description" content="Transfer files, folders, photos, and text directly between devices in your browser using encrypted WebRTC. Free, instant, and private.">
 <meta property="og:image" content="https://beam.andropvs.in/icon512.png">
 <meta property="og:image:alt" content="Beam encrypted peer-to-peer file sharing logo">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Beam — Share anything. Instantly.">
-<meta name="twitter:description" content="Send files, folders, photos, text, and links directly between devices. No accounts. No installation.">
+<meta name="twitter:title" content="Beam — Free P2P File Sharing &amp; Instant Transfer Across Devices">
+<meta name="twitter:description" content="Transfer files, folders, and text directly between devices in your browser using encrypted WebRTC. No accounts. No installation.">
 <meta name="twitter:image" content="https://beam.andropvs.in/icon512.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg">
@@ -37,13 +38,13 @@
       "url": "https://beam.andropvs.in/"
     },
     {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Beam",
       "url": "https://beam.andropvs.in/",
+      "description": "Free peer-to-peer WebRTC file sharing and instant text transfer directly in the browser without accounts or permanent server storage.",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Any (Web Browser)",
-      "browserRequirements": "Requires a modern browser with WebRTC support",
-      "description": "Free encrypted peer-to-peer file, folder, photo, video, text, and link sharing directly between devices without accounts or permanent cloud storage.",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires HTML5 and WebRTC support",
       "image": "https://beam.andropvs.in/icon512.png",
       "offers": {
         "@type": "Offer",
@@ -57,10 +58,39 @@
       },
       "featureList": [
         "Direct browser-to-browser encrypted WebRTC file transfer",
-        "Instant link and QR code generation",
+        "Instant sharing link and QR code generation",
         "Multi-file, folder, photo/video, text, link, and clipboard sharing",
         "Automatic session recovery and transfer resume checkpoints",
         "Optional password protection, sender approval, and one-time links"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Beam completely free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Beam is free to use in your browser with no hidden paywalls or sign-ups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my files stored on a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Beam uses direct peer-to-peer WebRTC connections so transferred files travel straight between browsers and never get permanently stored on the application server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Beam work between iPhone, Android, Windows, and Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Because Beam runs in modern web browsers, you can share files, photos, folders, links, and text across operating systems without installing platform-specific apps."
+          }
+        }
       ]
     }
   ]
@@ -69,7 +99,7 @@
 <script defer src="/vendor.js"></script>
 <script type="module" src="/app.js"></script>
 </head>
-<body>
+<body data-astryx-theme="beam">
 <div id="root">
   <main class="beam-container beam-main">
     <h1>Beam — Share anything. Instantly.</h1>
@@ -77,5 +107,61 @@
     <p><a href="/features.html">Features</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy policy</a> · © 2026 Gaurav Vishwakarma · <a href="https://www.linkedin.com/in/gaurav-vishwakarma-678794262/">LinkedIn</a></p>
   </main>
 </div>
+
+<aside class="beam-seo-wrap" aria-label="About Beam and frequently asked questions">
+  <div class="beam-container beam-seo">
+    <section id="about-beam" class="beam-seo-intro">
+      <h2>Instant peer-to-peer file transfer in your browser</h2>
+      <p>
+        <strong>Beam</strong> is a fast, free browser-based file sharing tool that lets you send files, folders, photos, videos, links, and text directly between nearby or remote devices. Powered by encrypted <strong>WebRTC peer-to-peer technology</strong>, your data travels straight from sender to receiver without permanent cloud storage.
+      </p>
+    </section>
+
+    <div class="beam-privacy-grid">
+      <section id="how-it-works" class="beam-privacy-card">
+        <h2>How to share files across devices</h2>
+        <ol class="beam-seo-list">
+          <li><strong>Select what to share:</strong> Drop files on <code>beam.andropvs.in</code> or choose Select Folder, Photos &amp; Videos, Share Text, Share Link, or Clipboard.</li>
+          <li><strong>Share link or QR code:</strong> Copy the private sharing link or scan the QR code on Android, iPhone, Windows, macOS, or Linux.</li>
+          <li><strong>Download directly:</strong> The recipient opens the link and clicks Download to transfer directly at peer-to-peer speed.</li>
+        </ol>
+      </section>
+
+      <section id="why-use-beam" class="beam-privacy-card">
+        <h2>Why choose Beam over cloud storage</h2>
+        <ul class="beam-seo-list">
+          <li><strong>Zero permanent server storage:</strong> Files are encrypted in transit via WebRTC and never stored in a cloud database.</li>
+          <li><strong>No app installation or login:</strong> Works directly inside Chrome, Safari, Firefox, and Edge with no account required.</li>
+          <li><strong>Cross-platform &amp; recoverable:</strong> Share seamlessly across desktop, tablet, and mobile with automatic reconnects and optional password or one-time link controls.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section id="faq" class="beam-seo-faq">
+      <h2>Frequently asked questions</h2>
+      <div class="beam-privacy-grid">
+        <article class="beam-privacy-card">
+          <h3>Is Beam completely free to use?</h3>
+          <p>Yes. Beam is free to use directly in your browser with no paywalls or mandatory sign-ups.</p>
+        </article>
+
+        <article class="beam-privacy-card">
+          <h3>Are my files stored on a server?</h3>
+          <p>No. Beam uses direct peer-to-peer WebRTC connections. Once your session ends or is cancelled, no copy of your file exists on the server.</p>
+        </article>
+
+        <article class="beam-privacy-card">
+          <h3>Does Beam work between iPhone, Android, Windows, and Mac?</h3>
+          <p>Yes. Because Beam runs in modern web browsers, you can share files across operating systems without installing platform-specific apps.</p>
+        </article>
+
+        <article class="beam-privacy-card">
+          <h3>Where can I read full privacy and technical details?</h3>
+          <p>Read the <a href="/faq.html" class="beam-privacy-link">full FAQ</a>, explore <a href="/features.html" class="beam-privacy-link">how Beam works</a>, or review the <a href="/privacy.html" class="beam-privacy-link">privacy policy</a>.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</aside>
 </body>
 </html>
