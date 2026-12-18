@@ -41,9 +41,10 @@ const server = http.createServer((req, res) => {
     return res.writeHead(404).end()
   }
   const bytes = assets.get(name)
+  const cache = name === 'sitemap.xml' || name === 'robots.txt' ? 'public, max-age=3600' : 'no-store'
   res.writeHead(200, {
     'Content-Type': types[name.split('.').pop()],
-    'Cache-Control': 'no-store',
+    'Cache-Control': cache,
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer',
     'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; worker-src 'self' blob:; frame-src blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
