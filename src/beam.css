@@ -181,10 +181,20 @@
 
   .beam-privacy-nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--beam-space-md);
     padding-block: var(--beam-space-md);
+  }
+
+  .beam-page-nav-actions,
+  .beam-page-footer-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--beam-space-md);
   }
 
   .beam-privacy-nav .beam-brand span {

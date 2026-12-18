@@ -1,5 +1,5 @@
-const version='beam-shell-v4.1'
-const assets=['/','/style.css','/app.js','/network.js','/transfer.js','/identity.js','/vendor.js','/manifest.webmanifest','/icon.svg','/icon192.png','/icon512.png','/privacy.html']
+const version='beam-shell-v4.2'
+const assets=['/','/style.css','/app.js','/network.js','/transfer.js','/identity.js','/vendor.js','/manifest.webmanifest','/icon.svg','/icon192.png','/icon512.png','/privacy.html','/faq.html','/features.html']
 self.oninstall=e=>e.waitUntil(caches.open(version).then(cache=>cache.addAll(assets)))
 self.onactivate=e=>e.waitUntil((async()=>{
   for(const key of await caches.keys())if(key.startsWith('beam-shell-')&&key!==version)await caches.delete(key)

@@ -19,6 +19,8 @@ const assets = new Map([
   ['icon512.png', fs.readFileSync(path.join(__dirname, 'icon512.png'))],
   ['vendor.js', fs.readFileSync(path.join(__dirname, 'vendor.js'))],
   ['privacy.html', fs.readFileSync(path.join(__dirname, 'privacy.html'))],
+  ['faq.html', fs.readFileSync(path.join(__dirname, 'faq.html'))],
+  ['features.html', fs.readFileSync(path.join(__dirname, 'features.html'))],
   ['robots.txt', fs.readFileSync(path.join(__dirname, 'robots.txt'))],
   ['sitemap.xml', fs.readFileSync(path.join(__dirname, 'sitemap.xml'))]
 ])

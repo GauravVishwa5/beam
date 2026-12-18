@@ -412,6 +412,8 @@ export function Dialogs({
           <Text color="secondary">3. The recipient clicks Download to transfer files directly between devices.</Text>
           <Text color="secondary">Connections recover automatically if interrupted.</Text>
           <HStack gap={2} wrap="wrap">
+            <Link href="/features.html" isExternalLink>Features</Link>
+            <Link href="/faq.html" isExternalLink>FAQ</Link>
             <Link href="/privacy.html" isExternalLink>Privacy</Link>
             <Button label="Troubleshooting" variant="secondary" onClick={() => onOpenDialog({ type: 'diagnostics' })} />
             {!!navigator.wakeLock && (

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#604cec">
+<title>Beam FAQ — Peer-to-Peer File Sharing Questions &amp; Answers</title>
+<meta name="description" content="Answers to common questions about Beam encrypted peer-to-peer file sharing: how WebRTC transfers work, privacy, file size limits, session recovery, QR codes, and security controls.">
+<meta name="author" content="Gaurav Vishwakarma">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://beam.andropvs.in/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beam">
+<meta property="og:url" content="https://beam.andropvs.in/faq.html">
+<meta property="og:title" content="Beam FAQ — Peer-to-Peer File Sharing">
+<meta property="og:description" content="Learn how Beam transfers files, folders, photos, text, and links directly between browsers with zero permanent cloud storage.">
+<meta property="og:image" content="https://beam.andropvs.in/icon512.png">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does Beam send files without uploading them to a cloud server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beam connects your browser directly to the recipient's browser over an encrypted WebRTC data channel. The server handles signaling only to exchange room tokens and connection details and never stores transferred file contents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Beam free and does it require an account or app install?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beam is free to use directly in any modern desktop or mobile browser. No signup, login, or installation is required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can I share with Beam?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can share single or multiple files, entire folders, photos and videos, plain text notes, links, and clipboard contents directly from one device to another."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I refresh the browser or lose connection during a transfer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beam preserves your sharing session, URL, and recovery credentials in sessionStorage and reconnects automatically after temporary interruptions. Supported browsers can also stage downloads in private browser storage (OPFS) to resume from the last verified checkpoint, and senders only reselect local files when browser permissions reset after a reload."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What security options are available for sensitive transfers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every transfer uses high-entropy unguessable links and WebRTC encryption by default. Under Advanced Settings, senders can also enable password protection, manual sender approval before download, one-time download links, custom link expiration, connection verification codes, or instant link revocation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Beam transfer large files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When the receiving browser supports direct-to-disk saving (such as File System Access on desktop Chrome or Edge), Beam streams larger files directly to disk with bounded memory. Browsers without direct-to-disk support enforce a 64 MiB safety limit so browser memory is not exhausted."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="beam-app" data-astryx-theme="beam">
+  <header class="beam-container beam-privacy-nav">
+    <a href="/" class="beam-brand">
+      <svg viewBox="0 0 36 24" aria-hidden="true">
+        <path d="M0 23 10 1h7L7 23zm10 0L20 1h7L17 23zm10 0L30 1h6L27 23z" />
+      </svg>
+      <span>Beam</span>
+    </a>
+    <nav class="beam-page-nav-actions" aria-label="Primary navigation">
+      <a href="/features.html" class="beam-privacy-link">Features</a>
+      <a href="/privacy.html" class="beam-privacy-link">Privacy</a>
+      <a href="/" class="beam-privacy-cta">Open Beam</a>
+    </nav>
+  </header>
+
+  <main class="beam-container beam-main beam-privacy">
+    <section class="beam-privacy-hero">
+      <h1 class="beam-privacy-title">Frequently asked questions</h1>
+      <p class="beam-privacy-lead">
+        Everything you need to know about private browser-to-browser file sharing, session recovery, security controls, and browser compatibility on Beam.
+      </p>
+    </section>
+
+    <section class="beam-privacy-grid" aria-label="Frequently asked questions">
+      <article class="beam-privacy-card">
+        <h2>How does Beam send files without cloud storage?</h2>
+        <p>
+          Beam creates a direct encrypted WebRTC data channel between connected browsers. The signaling server only exchanges room tokens and network candidates—your files, text, and links never sit on an application server.
+        </p>
+      </article>
+
+      <article class="beam-privacy-card">
+        <h2>Is Beam free and does it need an account?</h2>
+        <p>
+          Yes, Beam is free with no accounts, logins, or software installation required. Open Beam in a modern browser on desktop, tablet, or mobile, select files, and share the link or QR code.
+        </p>
+      </article>
+
+      <article class="beam-privacy-card">
+        <h2>What can I share besides files?</h2>
+        <p>
+          Alongside single or multiple files, Beam lets you send entire folders, photos and videos, plain text snippets, website links, and clipboard contents, or request files from another device.
+        </p>
+      </article>
+
+      <article class="beam-privacy-card">
+        <h2>What happens if I refresh or lose internet?</h2>
+        <p>
+          Beam stores session recovery tokens and metadata in tab storage (<code>sessionStorage</code>), reconnects WebSockets automatically on brief drops, and resumes supported downloads from verified OPFS checkpoints. Because browsers revoke local file handles on reload, senders simply reselect matching files to continue under the same link.
+        </p>
+      </article>
+
+      <article class="beam-privacy-card">
+        <h2>Can I password-protect or revoke a link?</h2>
+        <p>
+          Yes. Private links use unguessable tokens and WebRTC encryption by default. Open <strong>Advanced Settings</strong> while sharing to add a password, require sender approval, create a one-time link, adjust expiration, or cancel and revoke the link at any time.
+        </p>
+      </article>
+
+      <article class="beam-privacy-card">
+        <h2>Are large files supported?</h2>
+        <p>
+          Desktop browsers that support direct-to-disk saving stream larger files straight to storage with bounded memory. On browsers without File System Access pickers, Beam checks compatibility before starting and enforces a clear 64 MiB limit to avoid memory exhaustion.
+        </p>
+      </article>
+    </section>
+
+    <footer class="beam-footer beam-privacy-footer">
+      <div class="beam-page-footer-links">
+        <a href="/" class="beam-privacy-link">Open Beam</a>
+        <a href="/features.html" class="beam-privacy-link">Features</a>
+        <a href="/privacy.html" class="beam-privacy-link">Privacy</a>
+      </div>
+      <p class="beam-privacy-copy">
+        © 2026 Gaurav Vishwakarma
+        <a
+          href="https://www.linkedin.com/in/gaurav-vishwakarma-678794262/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="beam-privacy-link"
+        >LinkedIn</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

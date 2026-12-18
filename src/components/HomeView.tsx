@@ -152,6 +152,12 @@ export function HomeView({
               <Text type="supporting" size="sm" color="secondary">
                 Direct encrypted sharing
               </Text>
+              <Link href="/features.html" isExternalLink size="sm">
+                Features
+              </Link>
+              <Link href="/faq.html" isExternalLink size="sm">
+                FAQ
+              </Link>
               <Link href="/privacy.html" isExternalLink size="sm">
                 Privacy
               </Link>
