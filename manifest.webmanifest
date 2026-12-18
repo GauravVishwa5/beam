@@ -1,6 +1,7 @@
 {
   "name": "Beam Private Sharing",
   "short_name": "Beam",
+  "description": "Send files, folders, photos, text, and links directly between devices using encrypted peer-to-peer WebRTC transfers.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

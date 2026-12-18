@@ -18,7 +18,9 @@ const assets = new Map([
   ['icon192.png', fs.readFileSync(path.join(__dirname, 'icon192.png'))],
   ['icon512.png', fs.readFileSync(path.join(__dirname, 'icon512.png'))],
   ['vendor.js', fs.readFileSync(path.join(__dirname, 'vendor.js'))],
-  ['privacy.html', fs.readFileSync(path.join(__dirname, 'privacy.html'))]
+  ['privacy.html', fs.readFileSync(path.join(__dirname, 'privacy.html'))],
+  ['robots.txt', fs.readFileSync(path.join(__dirname, 'robots.txt'))],
+  ['sitemap.xml', fs.readFileSync(path.join(__dirname, 'sitemap.xml'))]
 ])
 
 const types = {
@@ -27,7 +29,9 @@ const types = {
   css: 'text/css',
   svg: 'image/svg+xml',
   png: 'image/png',
-  webmanifest: 'application/manifest+json'
+  webmanifest: 'application/manifest+json',
+  txt: 'text/plain; charset=utf-8',
+  xml: 'application/xml; charset=utf-8'
 }
 
 const server = http.createServer((req, res) => {
