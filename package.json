@@ -9,9 +9,9 @@
     "typecheck": "npx tsc --noEmit",
     "build:vendor": "esbuild vendor-entry.js --bundle --minify --global-name=BeamLib --outfile=vendor.js",
     "build:theme": "npx astryx theme build src/themes/beamTheme.ts --out src/themes/beam.css",
-    "build:js": "esbuild src/main.tsx --bundle --minify --format=esm --external:/network.js --external:/transfer.js --external:/identity.js --outfile=client.js",
+    "build:js": "esbuild src/main.tsx --bundle --minify --format=esm --outfile=client.js",
     "build:css": "esbuild src/styles.css --bundle --minify --outfile=style.css",
-    "build": "npm run build:vendor && npm run build:theme && npm run build:js && npm run build:css && node -e \"require('fs').copyFileSync('client.js','app.js')\"",
+    "build": "npm run build:vendor && npm run build:theme && npm run build:js && npm run build:css",
     "prestart": "npm run build"
   },
   "keywords": [],

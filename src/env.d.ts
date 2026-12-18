@@ -1,4 +1,4 @@
-declare module '/network.js' {
+declare module '../network.js' {
   export function connect(options: Record<string, unknown>, emit: (event: string, payload?: any) => void): {
     approve: (id: string) => void
     reject: (id: string) => void
@@ -12,7 +12,7 @@ declare module '/network.js' {
   }
 }
 
-declare module '/transfer.js' {
+declare module '../transfer.js' {
   export function setup(
     channel: RTCDataChannel | null,
     root: HTMLElement | null,
@@ -32,7 +32,7 @@ declare module '/transfer.js' {
   }
 }
 
-declare module '/identity.js' {
+declare module '../identity.js' {
   export function authenticate(
     peer: { pc: RTCPeerConnection; binding?: string },
     host: boolean,

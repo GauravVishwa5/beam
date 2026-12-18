@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useToast } from '@astryxdesign/core/Toast'
-import { connect } from '/network.js'
-import { setup } from '/transfer.js'
-import { authenticate } from '/identity.js'
+import { connect } from '../network.js'
+import { setup } from '../transfer.js'
+import { authenticate } from '../identity.js'
 import type {
   ActiveDialog,
   ApprovalRequest,
